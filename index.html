@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HabitBaik, bangun habit baik bareng-bareng</title>
+<meta name="description" content="Pilih habit yang ingin kamu bangun, lalu centang setiap hari bersama orang lain. Langsung dari browser HP.">
+<link rel="canonical" href="https://habitbaik.id/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://habitbaik.id/">
+<meta property="og:title" content="HabitBaik">
+<meta property="og:description" content="Satu hari baik, dilakukan bareng-bareng.">
+<meta property="og:image" content="https://habitbaik.id/gambar/bagikan.png">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fff0bf">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="huruf/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Gabarito;font-weight:600 700;font-display:swap;src:url(huruf/gabarito.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400 700;font-display:swap;src:url(huruf/jakarta.woff2) format("woff2")}
+:root{--mentari:#ffc933;--mentari-tua:#e0a800;--krim:#fff4d1;--langit:#fff0bf;--daun:#1e6b45;--daun-tua:#124a2e;--rimba:#17301f;--embun:#f1f6ea;--lumut:#e3ecd8;--pucat:#dce8cf;--redup:#4b5c50}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;color-scheme:light}
+body{margin:0;background:#fff;color:var(--rimba);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.judul{font-family:Gabarito,"Plus Jakarta Sans",sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,76px);line-height:1;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.2vw,50px);line-height:1.05;letter-spacing:-.015em}
+h3{font-size:23px;line-height:1.2}
+p{margin:0;max-width:34em}
+a{color:inherit}
+ul,ol{list-style:none;margin:0;padding:0}
+.isi{width:min(1180px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--rimba);outline-offset:3px}
+.bukit :focus-visible,.akhir :focus-visible{outline-color:var(--mentari)}
+.tombol{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:18px;background:var(--mentari);box-shadow:0 5px 0 var(--mentari-tua);font:700 19px Gabarito,sans-serif;text-decoration:none}
+.tombol:active{transform:translateY(4px);box-shadow:none}
+
+.langit{position:relative;background:var(--langit);overflow:clip}
+.atas{position:relative;z-index:3;display:flex;align-items:center;gap:30px;padding-block:18px}
+.merek{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 25px Gabarito,sans-serif;text-decoration:none}
+.atas nav{display:flex;gap:28px}
+.atas a:not(.merek){display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;font-size:16px}
+.atas a:hover:not(.merek){text-decoration:underline;text-underline-offset:5px}
+.atas .masuk{padding-inline:20px;border-radius:14px;background:var(--rimba);color:#fff}
+.buka{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:clamp(440px,60vh,600px)}
+.kata{position:relative;z-index:2;align-self:center;display:grid;gap:22px;justify-items:start;padding:20px 0 110px}
+.kata p{font-size:19px;max-width:27em}
+.surya{position:relative}
+.surya svg{position:absolute;left:50%;bottom:0;width:min(440px,108%);aspect-ratio:1;translate:-50% calc(46% - var(--naik,0)*26%);transition:translate .9s cubic-bezier(.2,1.3,.4,1)}
+.lereng{position:absolute;inset:auto 0 -1px;width:100%;height:clamp(60px,9vw,120px);z-index:1}
+
+.bukit{background:var(--rimba);color:#fff;padding:10px 0 76px;overflow:clip}
+.bukit .isi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;align-items:center}
+.bukit h2{font-size:clamp(28px,3.2vw,38px)}
+.bukit p{color:var(--pucat);margin-top:10px}
+.jalur{display:flex;align-items:center;gap:22px;position:relative;height:124px;padding-left:12px;width:900px}
+.jalur::before{content:"";position:absolute;left:50px;right:0;height:26px;border-radius:13px;background:#27452f}
+.jalur::after{content:"";position:absolute;left:50px;width:0;height:26px;border-radius:13px;background:#8a7430;transition:width .5s}
+.selesai .jalur::after{width:110px}
+.titik{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#35553d;color:var(--pucat);box-shadow:0 5px 0 #203c28;font:700 23px Gabarito,sans-serif}
+.kini{width:92px;height:92px;border:0;padding:0;cursor:pointer;border-radius:50%;background:conic-gradient(var(--mentari) calc(var(--naik,0)*50%),#4a6a51 0);position:relative;z-index:1;flex:none}
+.kini span{position:absolute;inset:9px;display:grid;place-items:center;border-radius:50%;background:#2f9e5f;color:#fff;box-shadow:0 5px 0 var(--daun);font:700 34px Gabarito,sans-serif}
+.kini:active span{transform:translateY(4px);box-shadow:none}
+.kini svg{display:none}
+.selesai .kini span{background:var(--mentari);box-shadow:0 5px 0 var(--mentari-tua)}
+.selesai .kini b{display:none}.selesai .kini svg{display:block}
+.selesai .kini{cursor:default}
+.kabarkan{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;min-height:56px}
+.bukit .kabarkan p{margin:0;font-weight:600;color:#fff}
+.kabarkan a{font-weight:700;color:var(--mentari);text-underline-offset:5px;display:none;padding:10px 0}
+.selesai .kabarkan a{display:inline}
+
+.bagian{padding-block:clamp(72px,9vw,120px)}
+.langkah{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:48px}
+.langkah li{display:grid;grid-template-rows:auto auto 1fr;gap:8px}
+.layar{height:430px;border-radius:32px;overflow:hidden;margin-bottom:18px;display:flex;justify-content:center;align-items:flex-start}
+.layar img{width:min(270px,82%);height:auto;margin-top:36px;border-radius:28px;border:7px solid var(--rimba)}
+.layar.bawah{align-items:flex-end}.layar.bawah img{margin:0 0 36px}
+.k1{background:#cfe5b9}.k2{background:var(--mentari)}.k3{background:var(--daun)}
+.ket{color:var(--redup);font-size:15px;margin-top:28px}
+
+.aturan{background:var(--embun)}
+.aturan .isi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:center}
+.aturan img{width:min(330px,100%);height:auto;border-radius:36px;border:8px solid var(--rimba);justify-self:center;display:block}
+.aturan ul{margin-top:36px;display:grid;gap:26px}
+.aturan li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:22px;align-items:start}
+.aturan .titik{background:var(--mentari);box-shadow:0 5px 0 var(--mentari-tua);color:var(--rimba)}
+.aturan .lewat{background:#b4c7a5;box-shadow:0 5px 0 #97ae86;color:#2f4336}
+.aturan .tuntas{background:var(--daun);box-shadow:0 5px 0 var(--daun-tua);color:#fff;font-size:20px}
+.aturan .lima{background:#fff;border:4px solid var(--mentari);box-shadow:0 5px 0 var(--mentari)}
+
+.pilihan{background:var(--langit)}
+.pilihan .isi>p{margin-top:14px;font-size:18px}
+.habit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px;margin-top:44px}
+.habit svg{display:block;width:100%;aspect-ratio:4/3;border-radius:24px;background:#cfe5b9;margin-bottom:14px}
+.habit h3{font-size:21px}.habit p{font-size:16px;margin-top:3px}
+.habit .ajak{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}
+.ajak h3{font-size:26px}
+
+.pasang .isi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px}
+.pasang .isi>div>p{margin-top:16px}
+.hp{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.hp ol{counter-reset:n;margin-top:16px;display:grid;gap:14px}
+.hp li{counter-increment:n;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px}
+.hp li::before{content:counter(n);display:grid;place-items:center;height:32px;border-radius:50%;background:var(--lumut);font:700 17px Gabarito,sans-serif}
+
+.tanya{background:var(--embun)}
+.tanya .isi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:start}
+details{border-bottom:2px solid #d3dfc6}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding-block:14px;cursor:pointer;font:700 21px/1.25 Gabarito,sans-serif;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;transition:rotate .2s}
+details[open] summary svg{rotate:180deg}
+details p{padding-bottom:22px}
+
+.akhir{position:relative;background:var(--rimba);color:#fff;text-align:center;overflow:clip}
+.akhir .isi{display:grid;justify-items:center;gap:24px;padding-block:clamp(72px,9vw,110px)}
+.akhir .tombol{color:var(--rimba)}
+.akhir p{color:var(--pucat)}
+footer{background:var(--rimba);color:var(--pucat);font-size:15px}
+footer .isi{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding-block:22px 34px;border-top:1px solid #35553d}
+footer span{margin-right:auto}
+footer a{padding-block:10px;text-underline-offset:4px}
+
+@media(max-width:900px){
+.atas nav{display:none}
+.bukit .isi,.aturan .isi,.pasang .isi,.tanya .isi{grid-template-columns:minmax(0,1fr)}
+.langkah{grid-template-columns:minmax(0,1fr);gap:52px;max-width:520px;margin-inline:auto}
+.habit{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
+.aturan ul{margin-top:30px}
+.aturan img{order:2}
+}
+@media(max-width:680px){
+.buka{grid-template-columns:minmax(0,1fr);min-height:0}
+.kata{padding:18px 0 0}
+.kata p{font-size:18px}
+.surya{height:290px}
+.surya svg{width:300px;translate:-50% calc(34% - var(--naik,0)*17%)}
+.hp{grid-template-columns:minmax(0,1fr)}
+.habit h3{font-size:18px}.habit p{font-size:15px}
+.habit .ajak{justify-content:flex-start;gap:16px;padding-top:8px}.ajak h3{font-size:22px}.ajak .tombol{padding:0 16px;font-size:17px}
+.layar{height:390px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="tunas" viewBox="18 20 64 64"><path d="M46 71.5C33 67.5 26.5 58.5 26.3 47.8C26.3 45.3 28.3 43.7 30.7 44.1C40.5 45.8 46.3 52.5 46 71.5Z" fill="#2F9E5F"/><path d="M46 71.5C43.5 50 53 35.5 70.5 30.2C73.3 29.4 75.6 31.5 75 34.3C71.5 52.5 62 65 46 71.5Z" fill="#1E6B45"/></symbol>
+<symbol id="simbol" viewBox="0 0 100 100"><path d="M45.02 7.16Q50.00 1.50 54.98 7.16L55.34 7.56Q59.96 12.81 66.60 10.58L67.11 10.40Q74.25 8.00 75.74 15.39L75.84 15.91Q77.22 22.78 84.09 24.16L84.61 24.26Q92.00 25.75 89.60 32.89L89.42 33.40Q87.19 40.04 92.44 44.66L92.84 45.02Q98.50 50.00 92.84 54.98L92.44 55.34Q87.19 59.96 89.42 66.60L89.60 67.11Q92.00 74.25 84.61 75.74L84.09 75.84Q77.22 77.22 75.84 84.09L75.74 84.61Q74.25 92.00 67.11 89.60L66.60 89.42Q59.96 87.19 55.34 92.44L54.98 92.84Q50.00 98.50 45.02 92.84L44.66 92.44Q40.04 87.19 33.40 89.42L32.89 89.60Q25.75 92.00 24.26 84.61L24.16 84.09Q22.78 77.22 15.91 75.84L15.39 75.74Q8.00 74.25 10.40 67.11L10.58 66.60Q12.81 59.96 7.56 55.34L7.16 54.98Q1.50 50.00 7.16 45.02L7.56 44.66Q12.81 40.04 10.58 33.40L10.40 32.89Q8.00 25.75 15.39 24.26L15.91 24.16Q22.78 22.78 24.16 15.91L24.26 15.39Q25.75 8.00 32.89 10.40L33.40 10.58Q40.04 12.81 44.66 7.56Z" fill="#FFC933"/><circle cx="50" cy="50" r="34" fill="#FFE07A"/><path d="M46 71.5C33 67.5 26.5 58.5 26.3 47.8C26.3 45.3 28.3 43.7 30.7 44.1C40.5 45.8 46.3 52.5 46 71.5Z" fill="#2F9E5F"/><path d="M46 71.5C43.5 50 53 35.5 70.5 30.2C73.3 29.4 75.6 31.5 75 34.3C71.5 52.5 62 65 46 71.5Z" fill="#1E6B45"/></symbol>
+</svg>
+<div id="coba">
+<header class="langit">
+  <div class="isi atas">
+    <a class="merek" href="#coba"><svg width="42" height="42" aria-hidden="true"><use href="#simbol"/></svg>HabitBaik</a>
+    <nav aria-label="Bagian halaman"><a href="#cara">Cara kerja</a><a href="#habit">Pilihan habit</a><a href="#pasang">Pasang di HP</a><a href="#tanya">Pertanyaan</a></nav>
+    <a class="masuk" href="https://app.habitbaik.id">Masuk</a>
+  </div>
+  <div class="isi buka">
+    <div class="kata">
+      <h1>Satu hari baik, dilakukan bareng-bareng</h1>
+      <p>Pilih habit yang ingin kamu bangun, lalu centang setiap hari bersama orang lain. Langsung dari browser HP-mu.</p>
+      <a class="tombol" href="https://app.habitbaik.id">Mulai hari pertama</a>
+    </div>
+    <div class="surya"><svg aria-hidden="true"><use href="#simbol"/></svg></div>
+  </div>
+  <svg class="lereng" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74C260 6 860 -8 1200 58V121H0Z" fill="#17301f"/></svg>
+</header>
+<section class="bukit" aria-labelledby="j-coba">
+  <div class="isi">
+    <div>
+      <h2 id="j-coba">Coba satu hari di sini</h2>
+      <p>Targetnya membaca 2 halaman. Ketuk angka 1 setiap kali selesai satu halaman, dan lihat mataharinya.</p>
+    </div>
+    <div>
+      <div class="jalur">
+        <button class="kini" id="kini" aria-label="Hari 1, catat satu halaman"><span><b>1</b><svg width="66" height="66" aria-hidden="true"><use href="#tunas"/></svg></span></button>
+        <i class="titik" aria-hidden="true">2</i><i class="titik" aria-hidden="true">3</i><i class="titik" aria-hidden="true">4</i><i class="titik" aria-hidden="true">5</i><i class="titik" aria-hidden="true">6</i><i class="titik" aria-hidden="true">7</i><i class="titik" aria-hidden="true">8</i>
+      </div>
+      <div class="kabarkan"><p id="status" role="status">0 dari 2 halaman</p><a href="https://app.habitbaik.id">Mulai yang sungguhan</a></div>
+    </div>
+  </div>
+</section>
+</div>
+<main>
+<section class="bagian" id="cara">
+  <div class="isi">
+    <h2>Pilih, catat, lalu saling menyemangati</h2>
+    <ol class="langkah">
+      <li><div class="layar k1"><img src="gambar/jelajah.webp" width="640" height="1247" alt="Layar Jelajah berisi pilihan habit"></div><h3>Pilih habitmu</h3><p>Mulai dari satu saja, dan ikuti paling banyak lima habit sekaligus.</p></li>
+      <li><div class="layar k2 bawah"><img src="gambar/catat.webp" width="640" height="1247" alt="Layar mencatat 1 dari 2 halaman untuk hari ke-24"></div><h3>Catat sedikit demi sedikit</h3><p>Satu halaman pagi, satu halaman malam. Begitu target hari itu tercapai, harinya tercentang.</p></li>
+      <li><div class="layar k3"><img src="gambar/kabar.webp" width="640" height="1247" alt="Layar Kabar berisi capaian teman dan tombol Semangat"></div><h3>Semangati yang lain</h3><p>Bagikan capaianmu kalau mau, dan kirim semangat untuk orang yang sedang berjuang juga.</p></li>
+    </ol>
+    <p class="ket">Nama dan angka di gambar layar adalah contoh.</p>
+  </div>
+</section>
+<section class="bagian aturan">
+  <div class="isi">
+    <img src="gambar/jalur.webp" width="640" height="1247" alt="Jalur 100 hari membaca buku, sedang di hari ke-24" loading="lazy">
+    <div>
+      <h2>Setiap hari punya satu kesempatan</h2>
+      <ul>
+        <li><i class="titik" aria-hidden="true"><svg width="54" height="54"><use href="#tunas"/></svg></i><div><h3>Target tercapai, hari tercentang</h3><p>Setiap habit punya target minimum yang jelas. Lebih dari target juga boleh.</p></div></li>
+        <li><i class="titik lewat" aria-hidden="true">9</i><div><h3>Hari yang lewat tidak bisa disusul</h3><p>Lewat tengah malam, hari baru dimulai. Yang terlewat ditinggal, lanjut ke hari berikutnya.</p></div></li>
+        <li><i class="titik tuntas" aria-hidden="true">80%</i><div><h3>Terlewat sesekali masih bisa tuntas</h3><p>Umumnya kamu cukup mencapai target di 80% perjalanan. Syaratnya tertulis di setiap habit.</p></div></li>
+        <li><i class="titik lima" aria-hidden="true">5</i><div><h3>Paling banyak lima habit</h3><p>Mau mencoba yang lain? Tuntaskan atau hentikan salah satu lebih dulu.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="bagian pilihan" id="habit">
+  <div class="isi">
+    <h2>Mau mulai dari yang mana?</h2>
+    <p>Ada yang dihitung per hari, ada yang per minggu.</p>
+    <ul class="habit">
+<li><svg viewBox="4 0 112 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#simbol" x="32.5" y="5.5" width="55" height="55"/><path d="M60 48 C48 40 30 40 18 44 V72 C30 68 48 68 60 76 C72 68 90 68 102 72 V44 C90 40 72 40 60 48Z" fill="#FFFFFF"/><path d="M60 48 C72 40 90 40 102 44 V72 C90 68 72 68 60 76Z" fill="#DFE8D6"/></svg><h3>100 hari membaca buku</h3><p>2 halaman setiap hari</p></li>
+<li><svg viewBox="4 0 112 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#simbol" x="32.5" y="5.5" width="55" height="55"/><path d="M36 82 L80 56 H94 L50 82Z M84 82 L40 56 H26 L70 82Z" fill="#C98645"/><path d="M60 46 C50 40 36 39 24 42 V61 C36 58 50 59 60 65 C70 59 84 58 96 61 V42 C84 39 70 40 60 46Z" fill="#F7FBF4"/></svg><h3>100 hari tadarus Al-Quran</h3><p>1 halaman setiap hari</p></li>
+<li><svg viewBox="4 0 112 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#simbol" x="32.5" y="5.5" width="55" height="55"/><path d="M28 57 H92 V64 H28Z" fill="#E8EEE2"/><path d="M20 44h11v33h-11z M34 49h8v23h-8z M78 49h8v23h-8z M89 44h11v33h-11z" fill="#17301F"/></svg><h3>Olahraga 6 bulan</h3><p>2 hari setiap minggu</p></li>
+<li><svg viewBox="4 0 112 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#simbol" x="32.5" y="5.5" width="55" height="55"/><path d="M32 48 H54 C58 58 72 58 84 62 C93 65 94 72 93 76 H32Z" fill="#FFFFFF"/><path d="M30 73 H95 V80 H30Z" fill="#E8590C"/></svg><h3>30 hari jalan kaki</h3><p>15 menit setiap hari</p></li>
+<li><svg viewBox="4 0 112 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#simbol" x="32.5" y="5.5" width="55" height="55"/><path d="M20 72 H100 V78 H20Z" fill="#17301F"/><path d="M24 64 L74 50 L78 56 L30 71Z M70 54h7v18h-7z M80 42a6 6 0 1 0 .01 0Z" fill="#FFFFFF"/></svg><h3>30 hari push up</h3><p>25 kali setiap hari</p></li>
+<li><svg viewBox="4 0 112 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#simbol" x="32.5" y="5.5" width="55" height="55"/><path d="M-60 52 C-10 40 20 48 44 52 C76 57 120 42 180 52 V96 H-60Z" fill="#17301F"/><path d="M30 60h9v7h-9z M80 62h9v7h-9z" fill="#FFC933"/></svg><h3>40 hari bangun sebelum subuh</h3><p>Sebelum azan subuh</p></li>
+<li><svg viewBox="4 0 112 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#simbol" x="32.5" y="5.5" width="55" height="55"/><path d="M40 44 H80 L75 82 H45Z" fill="#F0FAFF"/><path d="M41.5 54 H78.5 L75 82 H45Z" fill="#6CC4EE"/></svg><h3>30 hari cukup minum air</h3><p>8 gelas setiap hari</p></li>
+<li class="ajak"><h3>Sudah ketemu yang cocok?</h3><a class="tombol" href="https://app.habitbaik.id/jelajah">Ikuti sekarang</a></li>
+    </ul>
+  </div>
+</section>
+<section class="bagian pasang" id="pasang">
+  <div class="isi">
+    <div><h2>Pasang di HP tanpa toko aplikasi</h2><p>HabitBaik berjalan di browser dan bisa disimpan di layar utama, lalu dibuka seperti aplikasi biasa.</p></div>
+    <div class="hp">
+      <div><h3>Android</h3><ol><li>Buka app.habitbaik.id di Chrome.</li><li>Ketuk menu titik tiga di kanan atas.</li><li>Pilih "Tambahkan ke layar utama", lalu ikuti petunjuknya.</li></ol></div>
+      <div><h3>iPhone</h3><ol><li>Buka app.habitbaik.id di Safari.</li><li>Ketuk tombol Bagikan.</li><li>Pilih "Tambah ke Layar Utama", lalu ketuk Tambah.</li></ol></div>
+    </div>
+  </div>
+</section>
+<section class="bagian tanya" id="tanya">
+  <div class="isi">
+    <h2>Yang sering ditanyakan</h2>
+    <div id="daftar">
+      <details open><summary>Bagaimana cara masuknya?</summary><p>Pakai akun Google. Akun HabitBaik dibuat otomatis saat pertama masuk, jadi tidak ada kata sandi baru.</p></details>
+      <details><summary>Bolehkah membuat habit sendiri?</summary><p>Belum. Semua habit disiapkan oleh tim HabitBaik, supaya setiap orang yang ikut punya target dan aturan yang sama.</p></details>
+      <details><summary>Apakah capaianku harus dibagikan?</summary><p>Tidak. Setelah menyelesaikan target, kamu bisa berbagi atau melewatinya.</p></details>
+      <details><summary>Bisakah namaku tidak ditampilkan?</summary><p>Bisa. Nyalakan "Sembunyikan namaku" di Profil. Habitmu tetap dihitung, tetapi nama dan fotomu tidak tampil untuk orang lain.</p></details>
+      <details><summary>Bisakah akunku dihapus?</summary><p>Bisa, lewat tombol Hapus akun di Profil. Semua habit, catatan, dan kabarmu ikut terhapus dan tidak bisa dikembalikan.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<section class="akhir">
+  <div class="isi">
+    <svg width="150" height="150" aria-hidden="true"><use href="#simbol"/></svg>
+    <h2>Hari pertamamu bisa hari ini</h2>
+    <a class="tombol" href="https://app.habitbaik.id">Masuk dengan Google</a>
+  </div>
+</section>
+<footer><div class="isi"><span>HabitBaik</span><a href="#cara">Cara kerja</a><a href="#habit">Pilihan habit</a><a href="#pasang">Pasang di HP</a><a href="https://app.habitbaik.id">Buka aplikasi</a></div></footer>
+<script>
+{
+  const coba = document.getElementById('coba'), kini = document.getElementById('kini'), status = document.getElementById('status');
+  let halaman = 0;
+  kini.addEventListener('click', () => {
+    if (halaman === 2) return;
+    halaman++;
+    coba.style.setProperty('--naik', halaman);
+    status.textContent = halaman < 2 ? '1 dari 2 halaman, kurang 1 lagi' : 'Hari 1 selesai! Besok lanjut ke hari 2.';
+    if (halaman === 2) {
+      coba.classList.add('selesai');
+      kini.setAttribute('aria-label', 'Hari 1, selesai');
+    }
+  });
+  for (const s of document.querySelectorAll('summary')) s.insertAdjacentHTML('beforeend', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>');
+}
+</script>
+</body>
+</html>
