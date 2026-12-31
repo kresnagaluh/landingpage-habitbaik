@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HabitBaik, bangun habit baik bareng-bareng</title>
-<meta name="description" content="Pilih habit yang ingin kamu bangun, lalu centang setiap hari bersama orang lain. Langsung dari browser HP.">
+<meta name="description" content="Pilih habit yang ingin kamu bangun, lalu centang setiap hari bersama orang lain. Tersedia di Google Play dan di browser HP.">
 <link rel="canonical" href="https://habitbaik.id/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://habitbaik.id/">
@@ -35,7 +35,10 @@ ul,ol{list-style:none;margin:0;padding:0}
 :focus-visible{outline:3px solid var(--rimba);outline-offset:3px}
 .bukit :focus-visible,.akhir :focus-visible{outline-color:var(--mentari)}
 .tombol{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:18px;background:var(--mentari);box-shadow:0 5px 0 var(--mentari-tua);font:700 19px Gabarito,sans-serif;text-decoration:none}
-.tombol:active{transform:translateY(4px);box-shadow:none}
+.tombol.gelap{background:var(--rimba);color:#fff;box-shadow:0 5px 0 #0a1a10}
+.ajakan{display:flex;flex-wrap:wrap;gap:18px 14px}
+.hp p{margin:16px 0 22px}
+.tombol:active,.tombol.gelap:active{transform:translateY(4px);box-shadow:none}
 
 .langit{position:relative;background:var(--langit);overflow:clip}
 .atas{position:relative;z-index:3;display:flex;align-items:center;gap:30px;padding-block:18px}
@@ -161,8 +164,8 @@ footer a{padding-block:10px;text-underline-offset:4px}
   <div class="isi buka">
     <div class="kata">
       <h1>Satu hari baik, dilakukan bareng-bareng</h1>
-      <p>Pilih habit yang ingin kamu bangun, lalu centang setiap hari bersama orang lain. Langsung dari browser HP-mu.</p>
-      <a class="tombol" href="https://app.habitbaik.id">Mulai hari pertama</a>
+      <p>Pilih habit yang ingin kamu bangun, lalu centang setiap hari bersama orang lain. Pakai aplikasi Android atau langsung dari browser HP-mu.</p>
+      <div class="ajakan"><a class="tombol" href="https://app.habitbaik.id">Mulai hari pertama</a><a class="tombol gelap" href="https://play.google.com/store/apps/details?id=id.habitbaik.app">Dapatkan di Google Play</a></div>
     </div>
     <div class="surya"><svg aria-hidden="true"><use href="#simbol"/></svg></div>
   </div>
@@ -228,9 +231,9 @@ footer a{padding-block:10px;text-underline-offset:4px}
 </section>
 <section class="bagian pasang" id="pasang">
   <div class="isi">
-    <div><h2>Pasang di HP tanpa toko aplikasi</h2><p>HabitBaik berjalan di browser dan bisa disimpan di layar utama, lalu dibuka seperti aplikasi biasa.</p></div>
+    <div><h2>Pasang HabitBaik di HP-mu</h2><p>Di Android, unduh dari Google Play. Di iPhone, simpan ke layar utama lewat Safari, lalu buka seperti aplikasi biasa.</p></div>
     <div class="hp">
-      <div><h3>Android</h3><ol><li>Buka app.habitbaik.id di Chrome.</li><li>Ketuk menu titik tiga di kanan atas.</li><li>Pilih "Tambahkan ke layar utama", lalu ikuti petunjuknya.</li></ol></div>
+      <div><h3>Android</h3><p>Gratis dan tanpa iklan. Masuk dengan akun Google yang sama, dan catatanmu tetap ada.</p><a class="tombol gelap" href="https://play.google.com/store/apps/details?id=id.habitbaik.app">Dapatkan di Google Play</a></div>
       <div><h3>iPhone</h3><ol><li>Buka app.habitbaik.id di Safari.</li><li>Ketuk tombol Bagikan.</li><li>Pilih "Tambah ke Layar Utama", lalu ketuk Tambah.</li></ol></div>
     </div>
   </div>
